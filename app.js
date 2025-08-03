@@ -29,12 +29,22 @@ const server = http.createServer((req, res) => {
         const formData = combinedBuffer.toString();
         const formValues = formData.split("=")[1];
 
+        // writing data to a file
         fs.writeFile("dataFile.txt", formValues, (err) => {
           res.statusCode = 302;
           res.setHeader("Location", "/");
           res.end();
         });
       });
+    } else {
+      if (url === "/read") {
+        // reading data from the file
+        fs.readFile("dataFile.txt", (err, data) => {
+          const dataFromFile = data.toString();
+          res.setHeader("content-type", "text/html");
+          res.end(`<h1>${dataFromFile}</h1>`);
+        });
+      }
     }
   }
 });
